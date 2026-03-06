@@ -1,5 +1,7 @@
 package com.example.spring_assigment.entities;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -9,8 +11,10 @@ import jakarta.persistence.Table;
 public class Staff {
     @Id
     private int staffid;
+    @NotBlank
     private String name;
     private String profile;
+    @Positive
     private double salary;
     private int experience;
 
@@ -18,6 +22,15 @@ public class Staff {
         return profile;
     }
 
+    @PreDestroy
+    public void preDestroy(){
+        System.out.println("Pre Construct called");
+    }
+
+    @PostConstruct
+    public void postConstruct(){
+        System.out.println("Post Construct called.");
+    }
     public void setProfile(String profile) {
         this.profile = profile;
     }
